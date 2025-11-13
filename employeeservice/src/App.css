@@ -1,0 +1,371 @@
+/* ========== GLOBAL STYLES ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", "Inter", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #e8edf0, #d7e1ec);
+  color: #1e293b;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.4s ease;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1e293b;
+}
+
+/* ========== LAYOUT ========== */
+.main-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 20px auto 60px;
+  padding: 20px;
+}
+
+/* Form on the left */
+.form-container {
+  flex: 1;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  padding: 30px 34px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.form-container:hover {
+  transform: translateY(-3px);
+}
+
+.form-container h2 {
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+  text-align: center;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+/* Inputs */
+.form-container input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  transition: all 0.25s ease;
+}
+
+.form-container input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  outline: none;
+  background-color: #fff;
+}
+
+/* Submit Button */
+.form-container button {
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  color: #fff;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+}
+
+.form-container button:hover {
+  background: linear-gradient(135deg, #4338ca, #7e22ce);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(99, 102, 241, 0.4);
+}
+
+/* ========== EMPLOYEE LIST ========== */
+.employee-list-container {
+  flex: 2;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(100, 100, 111, 0.2);
+  padding: 40px 24px;
+  transition: all 0.3s ease;
+}
+
+.employee-list-container h2 {
+  font-size: 2rem;
+  margin-bottom: 28px;
+  text-align: center;
+  background: linear-gradient(90deg, #1d4ed8, #9333ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.no-data {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 1rem;
+  margin-top: 28px;
+  font-style: italic;
+}
+
+/* ========== EMPLOYEE GRID ========== */
+.employee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.employee-card {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.employee-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.employee-details h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.employee-details p {
+  color: #475569;
+  font-size: 0.95rem;
+  margin: 5px 0;
+}
+
+/* ========== BUTTONS ========== */
+.card-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.card-buttons button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #fff;
+}
+
+.edit-btn:hover {
+  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  transform: scale(1.04);
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  color: #fff;
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  transform: scale(1.04);
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 992px) {
+  .main-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .form-container,
+  .employee-list-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .employee-list-container {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .employee-card {
+    padding: 18px;
+  }
+
+  .card-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-buttons button {
+    width: 100%;
+  }
+
+  .form-container {
+    padding: 24px 22px;
+  }
+}
+
+/* ========== HEADER ========== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.theme-toggle {
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+}
+
+.theme-toggle:hover {
+  background: linear-gradient(135deg, #4338ca, #7e22ce);
+  transform: translateY(-2px);
+}
+
+/* ========== DARK MODE STYLES ========== */
+body.dark-mode {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #e2e8f0;
+  transition: all 0.4s ease;
+}
+
+/* Dark mode container */
+body.dark-mode .employee-list-container,
+body.dark-mode .form-container {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #f1f5f9;
+}
+
+/* Inputs in dark mode */
+body.dark-mode input {
+  background: rgba(51, 65, 85, 0.8);
+  border: 1px solid #475569;
+  color: #e2e8f0;
+}
+
+body.dark-mode input::placeholder {
+  color: #cbd5e1;
+}
+
+body.dark-mode input:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+  background: rgba(71, 85, 105, 0.9);
+}
+
+/* Buttons in dark mode */
+body.dark-mode .theme-toggle {
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  color: #fff;
+}
+
+body.dark-mode .edit-btn {
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+}
+
+body.dark-mode .delete-btn {
+  background: linear-gradient(135deg, #dc2626, #f87171);
+}
+
+/* Dark mode text color */
+body.dark-mode .employee-details p {
+  color: #cbd5e1;
+}
+
+body.dark-mode .no-data {
+  color: #94a3b8;
+}
+
+/* Light mode (default) */
+.employee-list-container {
+  background-color: #ffffff;
+  color: #333;
+  transition: all 0.4s ease;
+}
+
+/* Dark mode (when body has .dark-mode OR main-container.dark) */
+body.dark-mode .employee-list-container,
+.main-container.dark .employee-list-container {
+  background-color: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+body.dark-mode .employee-card,
+.main-container.dark .employee-card {
+  background-color: rgba(51, 65, 85, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+}
+
+/* Buttons inside list in dark mode */
+body.dark-mode .edit-btn,
+.main-container.dark .edit-btn {
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+  color: white;
+}
+
+body.dark-mode .delete-btn,
+.main-container.dark .delete-btn {
+  background: linear-gradient(135deg, #dc2626, #f87171);
+  color: white;
+}
+
+/* Text in employee cards */
+body.dark-mode .employee-details p,
+.main-container.dark .employee-details p {
+  color: #cbd5e1;
+}
+
+/* Handle no data message */
+body.dark-mode .no-data,
+.main-container.dark .no-data {
+  color: #94a3b8;
+}
